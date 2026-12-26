@@ -1,0 +1,31 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: delayed-engine-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres123
+      POSTGRES_DB: delayed_engine
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    container_name: delayed-engine-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: delayed-engine-rabbitmq
+    restart: unless-stopped
+    ports:
+      - "5672:5672"   # AMQP broker port for Node.js
+      - "15672:15672" # Management UI (http://localhost:15672 - guest/guest)
+
+volumes:
+  pgdata:

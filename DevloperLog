@@ -1,0 +1,1 @@
+1 ) src/config/env.js centralizes environment parsing, type coercion, and fail-fast validation so that .env variables load deterministically before any ES module imports execute—across the API server, scheduler, and worker processes alike
